@@ -415,7 +415,7 @@ class Header(Macro):
 
 
 class FieldSet(NestedRule):
-    """`
+    """
     A set of rules to be rendered with an optional header.
     """
 
