@@ -290,7 +290,8 @@ To **make columns searchable**, or to use them for filtering, specify a list of 
 
 
 To make **columns sortable**, specify a list of column names like the example below. The
-default sort can be specified using the *column_default_sort* attribute::
+default sort can be specified using the *column_default_sort* attribute which takes a
+tuple of the column name and a boolean indicating descending order::
 
     column_default_sort = ('name', True)
     column_sortable_list = ['name', 'email', 'country']
@@ -300,13 +301,14 @@ for :meth:`~flask_admin.model.BaseModelView.column_sortable_list` and
 :meth:`~flask_admin.model.BaseModelView.column_default_sort`.
 
 You can specify a list of choices for a column using the **Column Choices** attribute.
-This will render the column values as a select field in the list view and filter options.
-For example, you can define the choices as follows::
+This will render the column values as in the list view. This is useful for displaying
+human-readable labels for specific column values. For example, you can define choices
+as follows::
 
     column_choices = {
         'status': [
-            ('active', 'Active'),
-            ('inactive', 'Inactive')
+            ('ACTIVE', 'Active'),
+            ('INACTIVE', 'Inactive')
         ]
     }
 

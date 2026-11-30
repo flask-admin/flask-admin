@@ -235,6 +235,9 @@ The `form_overrides` attribute allows you to replace individual fields within a 
 To replace an individual form field with a custom field, use the `form_overrides`
 attribute and provide any additional arguments using `form_args`::
 
+    from flask_admin.contrib.sqla.fields import CheckboxListField
+    from myapp.models import Language
+
     class MyView(ModelView):
         form_overrides = {
             'languages': CheckboxListField,
@@ -482,14 +485,10 @@ and appended content can be presented as a text, HTML snippet, or another form f
 Here is an example of using the Group rule::
 
     form_create_rules = [
-        # simple prepended text.
+        # prepended text.
+        # it can be a tuple as ``('+','$')``
+        # or a dict as ``{"type": "text", "text": "+"}``
         rules.Group('dialling_code', prepend='+'),
-
-        # two prepended texts.
-        rules.Group('total', prepend=('+','$')),
-
-        # another way to prepend text.
-        rules.Group('dialling_code', prepend={"type": "text", "text": "+"}),
 
         # prepended HTML content.
         rules.Group("dialling_code",
