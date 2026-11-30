@@ -52,11 +52,13 @@
 
     <script {{ admin_csp_nonce_attribute }} >
 
-      document.getElementById('{{ field.id }}-button').addEventListener('click', function (e)
-      {
-        e.preventDefault();
-        faForm.addInlineField(this, $(this).data('fieldid') );
-      });
+      document
+        .getElementById(`{{ (field.id ~ '-button') | tojson }}`)
+        .addEventListener('click', function (e)
+        {
+          e.preventDefault();
+          faForm.addInlineField(this, $(this).data('fieldid') );
+        });
 
     </script>
 </div>
