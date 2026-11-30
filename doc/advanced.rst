@@ -478,7 +478,7 @@ Form Rendering Rule                               Description                   
 **Rules and Groups**
 The Group rule corresponds to the `Bootstrap Input Group <https://getbootstrap.com/docs/4.6/components/input-group/>`_
 renders the target field with a ability to prepend and append a content. Both prepended
-and appended content can be presented in as a text, HTML snippet, or another form field.
+and appended content can be presented as a text, HTML snippet, or another form field.
 Here is an example of using the Group rule::
 
     form_create_rules = [
