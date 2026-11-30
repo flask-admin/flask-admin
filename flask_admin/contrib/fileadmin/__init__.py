@@ -487,13 +487,13 @@ class BaseFileAdmin(BaseView, ActionsMixin):
                 regex=r"^(?!^(PRN|AUX|CLOCK\$|NUL|CON|COM\d|LPT\d|\..*)(\..+)?$)[^\x00-\x1f\\?*:\";|/]+$",
                 message=gettext("Invalid name"),
             )
-            
+
             linux_validator = validators.Regexp(
                 flags=re.IGNORECASE,
                 regex=r"^(?!\.{1,2}$)[^/\x00]{1,255}$",
                 message=gettext("Invalid name"),
             )
-            
+
             name = fields.StringField(
                 lazy_gettext("Name"),
                 validators=[
