@@ -244,7 +244,9 @@ attribute and provide any additional arguments using `form_args`::
         }
 
         form_args = {
-            'languages': {'query_factory': Language.query},
+            'languages': {
+                'query_factory': lambda: Language.query
+            },
         }
 
 A common use-case for this would be to add a *What-You-See-Is-What-You-Get* (WYSIWIG) editor, or to handle

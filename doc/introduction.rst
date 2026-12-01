@@ -489,8 +489,10 @@ When your forms contain foreign keys, have those **related models loaded via aja
 To filter the results that are loaded via ajax, you can use::
 
     form_ajax_refs = {
-        'active_user': QueryAjaxModelLoader('user', db, User,
-                                     filters=["is_active=True", "id>1000"])
+        'active_user': QueryAjaxModelLoader(
+            'user', db, User,
+            fields=['email', 'first_name'],
+            filters=["is_active=True", "id>1000"])
     }
 
 To control the order and layout of fields in the form, use `form_edit_rules` and
