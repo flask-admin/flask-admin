@@ -25,7 +25,7 @@ Bugfixes:
 * SQLAlchemy backend: context-sensitive column ``default`` callables no longer crash form rendering with ``AttributeError`` when called with ``None`` at form-scaffolding time; instead the field default falls back to ``None`` so SQLAlchemy evaluates the default on insert (closes #2010).
 * Peewee backend: return None from ajax get_one() when no record matches rather than raising DoesNotExist
 * Peewee backend: support ``form_choices`` in ``ModelView``, rendering a ``Select2Field`` like the SQLAlchemy backend (closes #2235)
-* SQLAlchemy backend: ``ChoiceType`` filters now match choices whose stored value is falsy (e.g. ``0`` or ``""``) or ``None``; previously the equal filter returned no rows and the not-equal filter returned every row (#3012).
+* SQLAlchemy backend: ``ChoiceType`` equal and not-equal filters now match choices whose stored value is falsy (e.g. ``0`` or ``""``); previously equal returned no rows and not-equal returned every row. All four ``ChoiceType`` filters now also match a choice stored as ``None`` (#3012).
 
 Misc:
 
