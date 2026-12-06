@@ -18,7 +18,7 @@ Bugfixes:
 * ``flash_errors()`` now flashes the nested validation messages of ``FormField`` and ``FieldList`` fields instead of raising ``TypeError`` or showing subfield names (closes #3013).
 * ``BaseView._run_view()`` no longer catches ``TypeError`` and retries with ``cls=self``; instead it checks for Flask pluggable views (``view_class``) directly so ``TypeError`` raised inside view methods propagates with its real traceback and views are not invoked twice (closes #2358).
 * SQLAlchemy backend: fixed a run-time error in ``get_one()`` when a detail view receives a comma-separated id query string (e.g. ?id=1,2).
-* Expose constructor type hints for ``Bootstrap4Theme`` by making it a dataclass subclass of ``BootstrapTheme`` (closes #2907).
+* ``Bootstrap4Theme`` is now a class, so IDEs and type checkers see its constructor signature (closes #2907).
 * SQLAlchemy backend: ``ItemsRequired`` once again validates multi-select relation fields without raising ``AttributeError``. Inline entries marked for deletion remain excluded from the count (closes #2385).
 * SQLAlchemy backend: ``Flask-SQLAlchemy-Lite`` models can now be used without installing ``flask-sqlalchemy`` package but only ``flask-sqlalchemy-lite`` (closes #2958).
 * SQLAlchemy backend: solved a bug raising ``RuntimeError: Working outside of application context`` when using ``ModelView(Model, db)`` with Flask-SQLAlchemy-Lite e.g. when views are added at import time (closes #2995).

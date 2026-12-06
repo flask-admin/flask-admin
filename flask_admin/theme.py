@@ -13,15 +13,6 @@ class Theme:
 class BootstrapTheme(Theme):
     """
     Bootstrap theme for Flask-Admin.
-
-    Usage::
-
-        t = Bootstrap4Theme(
-            base_template='my_base.html', # relative your templates folder
-            swatch='cerulean',
-            fluid=True
-        )
-        admin = Admin(app, name='microblog', theme=t)
     """
 
     folder: typing.Literal["bootstrap4"]
@@ -32,6 +23,18 @@ class BootstrapTheme(Theme):
 
 @dataclass
 class Bootstrap4Theme(BootstrapTheme):
-    """Bootstrap 4 theme with typed constructor options."""
+    """
+    Bootstrap 4 theme for Flask-Admin: a ``BootstrapTheme`` with ``folder``
+    set to ``"bootstrap4"``.
+
+    Usage::
+
+        t = Bootstrap4Theme(
+            base_template='my_base.html', # relative your templates folder
+            swatch='cerulean',
+            fluid=True
+        )
+        admin = Admin(app, name='microblog', theme=t)
+    """
 
     folder: typing.Literal["bootstrap4"] = field(default="bootstrap4", kw_only=True)
