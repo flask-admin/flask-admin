@@ -453,7 +453,11 @@ class Row(NestedRule):
         Constructor.
 
         :param columns:
-            list of column names and/or rules to be rendered in a single row.
+            Positional arguments of column names and/or rules to be rendered in
+            a single row.
+
+        :param kw:
+            Additional keyword arguments but currently not used.
         """
         super().__init__()
         self.rules: list[str | BaseRule] = columns  # type:ignore[assignment]

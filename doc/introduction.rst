@@ -424,10 +424,10 @@ Each field in the form can be customized by specifying a dictionary of **form ov
         'description': TextAreaField
     }
 
-**Note:** the ``form_overrides`` totally recreate the form field, so any additional
-parameters specified in *column_labels*, *column_descriptions* and/or *form_choices* for
-that field will be ignored, yet you can still use *form_args* and *form_widget_args*
-to customize the field. :ref:`Form Overrides<form-overrides>`
+**Note:** the ``form_overrides`` totally recreate the form field, yet still additional
+parameters specified in *column_labels*, *column_descriptions*, *form_args* and/or
+*form_widget_args* are included in the overridden field. The only exception is
+*form_choices* for that field, which will be ignored. Refer to :ref:`Form Overrides<form-overrides>`.
 
 To **add extra fields** to the form::
 
