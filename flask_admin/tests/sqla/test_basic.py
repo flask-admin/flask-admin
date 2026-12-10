@@ -2091,6 +2091,47 @@ def test_enum_filter_dotted_path(
         assert flt.column is Model1.enum_type_field  # type: ignore[attr-defined]
 
 
+def test_choice_type_filters_shared_label(
+    app: Flask,
+    sqla_db_ext: SQLAProviderProtocol,
+    session_or_db: T_LITERAL_SESSION_OR_DB,
+) -> None:
+    """Equal/not-equal filters must match every choice sharing a label (#3019)."""
+    with app.app_context():
+
+        class Ticket(sqla_db_ext.Base):  # type: ignore[misc, name-defined]
+            __tablename__ = "ticket_shared_label"
+            id = Column(Integer, primary_key=True)
+            name = Column(String)
+            status = Column(
+                ChoiceType([(1, "Open"), (2, "Open"), (3, "Closed")], impl=Integer())
+            )
+
+        sqla_db_ext.create_all()
+        sqla_db_ext.db.session.add_all(
+            [
+                Ticket(name="a", status=1),
+                Ticket(name="b", status=2),
+                Ticket(name="c", status=3),
+                Ticket(name="d", status=None),
+            ]
+        )
+        sqla_db_ext.db.session.commit()
+
+        def names(flt_class: type, user_query: str) -> list[str]:
+            query = sqla_db_ext.db.session.query(Ticket)
+            rows = flt_class(Ticket.status, "Status").apply(query, user_query)
+            return sorted(t.name for t in rows)
+
+        assert names(filters.ChoiceTypeEqualFilter, "Open") == ["a", "b"]
+        assert names(filters.ChoiceTypeNotEqualFilter, "Open") == ["c", "d"]
+        # Single-choice and no-match behaviour is unchanged.
+        assert names(filters.ChoiceTypeEqualFilter, "Closed") == ["c"]
+        assert names(filters.ChoiceTypeNotEqualFilter, "Closed") == ["a", "b", "d"]
+        assert names(filters.ChoiceTypeEqualFilter, "Nope") == []
+        assert names(filters.ChoiceTypeNotEqualFilter, "Nope") == ["a", "b", "c", "d"]
+
+
 def test_hybrid_property(
     app: Flask,
     sqla_db_ext: SQLAProviderProtocol,

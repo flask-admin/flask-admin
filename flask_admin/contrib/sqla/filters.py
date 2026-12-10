@@ -611,20 +611,19 @@ class ChoiceTypeEqualFilter(FilterEqual):
         self, query: T_SQLALCHEMY_QUERY, user_query: str, alias: t.Any = None
     ) -> T_SQLALCHEMY_QUERY:
         column = self.get_column(alias)
-        choice_type = None
-        # loop through choice 'values' to try and find an exact match
+        choice_types: list[t.Any] = []
+        # loop through choice 'values' to find every exact match; multiple
+        # choices may share the same label (see #3019)
         if isinstance(column.type.choices, enum.EnumMeta):  # type: ignore[union-attr]
             for choice in column.type.choices:  # type: enum.Enum  # type: ignore[union-attr]
                 if choice.name == user_query:
-                    choice_type = choice.value
-                    break
+                    choice_types.append(choice.value)
         else:
             for type, value in column.type.choices:  # type: ignore[union-attr]
                 if value == user_query:
-                    choice_type = type
-                    break
-        if choice_type:
-            return query.filter(column == choice_type)
+                    choice_types.append(type)
+        if choice_types:
+            return query.filter(column.in_(choice_types))
         else:
             return query.filter(column.in_([]))
 
@@ -643,21 +642,20 @@ class ChoiceTypeNotEqualFilter(FilterNotEqual):
         self, query: T_SQLALCHEMY_QUERY, user_query: str, alias: t.Any = None
     ) -> T_SQLALCHEMY_QUERY:
         column = self.get_column(alias)
-        choice_type = None
-        # loop through choice 'values' to try and find an exact match
+        choice_types: list[t.Any] = []
+        # loop through choice 'values' to find every exact match; multiple
+        # choices may share the same label (see #3019)
         if isinstance(column.type.choices, enum.EnumMeta):  # type: ignore[union-attr]
             for choice in column.type.choices:  # type: enum.Enum # type: ignore[union-attr]
                 if choice.name == user_query:
-                    choice_type = choice.value
-                    break
+                    choice_types.append(choice.value)
         else:
             for type, value in column.type.choices:  # type: ignore[union-attr]
                 if value == user_query:
-                    choice_type = type
-                    break
-        if choice_type:
+                    choice_types.append(type)
+        if choice_types:
             # != can exclude NULL values, so "or_ == None" needed to be added
-            return query.filter(or_(column != choice_type, column == None))  # noqa: E711
+            return query.filter(or_(column.notin_(choice_types), column == None))  # noqa: E711
         else:
             return query
 
